@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 - 简易购物商城</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🛒 简易购物商城</h1>
+                <span class="student-info">学号：25216950217邹庆伟</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> 首页</a>
+                <a href="cart.html" class="active cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    购物车 <span id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 购物车内容 -->
+    <div class="container cart-container">
+        <h1><i class="fas fa-shopping-cart"></i> 我的购物车</h1>
+        
+        <div class="cart-content">
+            <div class="cart-items" id="cartItems">
+                <!-- 购物车商品将通过JS动态加载 -->
+                <div class="empty-cart" id="emptyCart">
+                    <i class="fas fa-shopping-cart fa-3x"></i>
+                    <h3>购物车是空的</h3>
+                    <p>快去挑选喜欢的商品吧！</p>
+                    <a href="index.html" class="btn">去购物</a>
+                </div>
+            </div>
+            
+            <div class="cart-summary">
+                <h3>订单摘要</h3>
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>商品数量：</span>
+                        <span id="totalQuantity">0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>商品总额：</span>
+                        <span id="subtotal">¥0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>运费：</span>
+                        <span id="shipping">¥0.00</span>
+                    </div>
+                    <hr>
+                    <div class="summary-row total">
+                        <span>总计：</span>
+                        <span id="totalAmount">¥0.00</span>
+                    </div>
+                </div>
+                <button class="btn-checkout" onclick="checkout()">
+                    <i class="fas fa-credit-card"></i> 去结算
+                </button>
+                <button class="btn-clear" onclick="clearCart()">
+                    <i class="fas fa-trash"></i> 清空购物车
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2025 东软购物商城 | 版权所有 | 学号：25216950217邹庆伟</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 页面加载时渲染购物车
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCart();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

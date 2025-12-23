@@ -1,0 +1,72 @@
+[
+    {
+        "id": 1,
+        "name": "iPhone 15 Pro",
+        "category": "electronics",
+        "price": 8999,
+        "originalPrice": 9999,
+        "discount": 0.9,
+        "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=300&h=300&fit=crop",
+        "description": "苹果最新旗舰手机，A17 Pro芯片，钛金属边框",
+        "rating": 4.8,
+        "reviews": 1250,
+        "stock": 50,
+        "tags": ["热卖", "新品", "旗舰"]
+    },
+    {
+        "id": 2,
+        "name": "联想笔记本电脑",
+        "category": "electronics",
+        "price": 5999,
+        "originalPrice": 6999,
+        "discount": 0.86,
+        "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&h=300&fit=crop",
+        "description": "高性能商务笔记本，轻薄便携，超长续航",
+        "rating": 4.6,
+        "reviews": 890,
+        "stock": 30,
+        "tags": ["商务", "便携"]
+    },
+    {
+        "id": 3,
+        "name": "Nike运动鞋",
+        "category": "clothing",
+        "price": 899,
+        "originalPrice": 1099,
+        "discount": 0.82,
+        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=300&fit=crop",
+        "description": "经典款式运动鞋，舒适透气，时尚百搭",
+        "rating": 4.5,
+        "reviews": 560,
+        "stock": 100,
+        "tags": ["运动", "经典"]
+    },
+    {
+        "id": 4,
+        "name": "《JavaScript高级编程》",
+        "category": "books",
+        "price": 89,
+        "originalPrice": 99,
+        "discount": 0.9,
+        "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=300&h=300&fit=crop",
+        "description": "前端开发必读经典，全面深入讲解JavaScript核心技术",
+        "rating": 4.9,
+        "reviews": 3200,
+        "stock": 200,
+        "tags": ["学习", "经典"]
+    },
+    {
+        "id": 5,
+        "name": "星巴克咖啡豆",
+        "category": "food",
+        "price": 128,
+        "originalPrice": 158,
+        "discount": 0.81,
+        "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=300&h=300&fit=crop",
+        "description": "精选阿拉比卡咖啡豆，浓郁香醇，新鲜烘焙",
+        "rating": 4.6,
+        "reviews": 780,
+        "stock": 150,
+        "tags": ["热卖", "食品"]
+    }
+]

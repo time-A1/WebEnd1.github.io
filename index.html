@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东软购物商城 - 学号：25216950217邹庆伟</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🛒 东软购物商城</h1>
+                <span class="student-info">学号：25216950217邹庆伟</span>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索商品...">
+                <button onclick="searchProducts()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="active"><i class="fas fa-home"></i> 首页</a>
+                <a href="#categories"><i class="fas fa-th"></i> 分类</a>
+                <a href="cart.html" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    购物车 <span id="cartCount">0</span>
+                </a>
+                <button class="btn-login" onclick="showLogin()">
+                    <i class="fas fa-user"></i> 登录
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 轮播图 -->
+    <section class="hero">
+        <div class="slides">
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&h=400&fit=crop" alt="促销活动1">
+                <div class="slide-text">
+                    <h2>开学季大促</h2>
+                    <p>全场商品8折起</p>
+                    <button class="btn-slide">立即抢购</button>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=400&fit=crop" alt="促销活动2">
+                <div class="slide-text">
+                    <h2>新品上市</h2>
+                    <p>最新科技产品</p>
+                    <button class="btn-slide">查看新品</button>
+                </div>
+            </div>
+        </div>
+        <button class="slide-btn prev" onclick="prevSlide()">❮</button>
+        <button class="slide-btn next" onclick="nextSlide()">❯</button>
+    </section>
+
+    <!-- 商品分类 -->
+    <section id="categories" class="categories">
+        <h2>商品分类</h2>
+        <div class="category-grid">
+            <div class="category-card" onclick="filterCategory('electronics')">
+                <i class="fas fa-laptop"></i>
+                <h3>电子产品</h3>
+            </div>
+            <div class="category-card" onclick="filterCategory('clothing')">
+                <i class="fas fa-tshirt"></i>
+                <h3>服装服饰</h3>
+            </div>
+            <div class="category-card" onclick="filterCategory('books')">
+                <i class="fas fa-book"></i>
+                <h3>图书音像</h3>
+            </div>
+            <div class="category-card" onclick="filterCategory('food')">
+                <i class="fas fa-utensils"></i>
+                <h3>食品饮料</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- 商品展示 -->
+    <section class="products">
+        <div class="section-header">
+            <h2>热门商品</h2>
+            <div class="sort-options">
+                <select id="sortSelect" onchange="sortProducts()">
+                    <option value="default">默认排序</option>
+                    <option value="price-asc">价格从低到高</option>
+                    <option value="price-desc">价格从高到低</option>
+                    <option value="rating">按评分排序</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="product-grid" id="productGrid">
+            <!-- 商品将通过JS动态加载 -->
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>学生：邹庆伟</p>
+                    <p>学号：25216950217</p>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p><i class="fas fa-envelope"></i> contact@example.com</p>
+                    <p><i class="fas fa-phone"></i> 400-123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <a href="index.html">首页</a>
+                    <a href="#categories">商品分类</a>
+                    <a href="cart.html">购物车</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 东软购物商城 </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 登录模态框 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>用户登录</h2>
+            <form id="loginForm">
+                <input type="email" placeholder="邮箱" required>
+                <input type="password" placeholder="密码" required>
+                <button type="submit" class="btn-submit">登录</button>
+                <p>还没有账号？ <a href="#" onclick="showRegister()">立即注册</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>用户注册</h2>
+            <form id="registerForm">
+                <input type="text" placeholder="用户名" required>
+                <input type="email" placeholder="邮箱" required>
+                <input type="password" placeholder="密码" required>
+                <input type="password" placeholder="确认密码" required>
+                <button type="submit" class="btn-submit">注册</button>
+                <p>已有账号？ <a href="#" onclick="showLogin()">立即登录</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
